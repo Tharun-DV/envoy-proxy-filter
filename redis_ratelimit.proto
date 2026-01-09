@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package ratelimit;
+
+import "validate/validate.proto";
+
+message FilterConfig {
+  // Prefix for rate limit keys.
+  string key_prefix = 1 [(validate.rules).string.min_bytes = 1];
+
+  // Maximum number of requests allowed in the time window.
+  uint32 limit = 2 [(validate.rules).uint32.gt = 0];
+
+  // The time window in seconds.
+  uint32 window_seconds = 3 [(validate.rules).uint32.gt = 0];
+}
